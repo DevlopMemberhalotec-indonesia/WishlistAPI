@@ -1,6 +1,6 @@
 ﻿# WishListAPI
 
-Proyek pembelajaran untuk membangun **Web Service RESTful API** menggunakan **C#** dan **.NET**.
+Proyek pembelajaran minggu pertama di divisi programmer untuk membangun **Web Service RESTful API** menggunakan **C#** dan **.NET**.
 
 ## Deskripsi
 
