@@ -21,6 +21,7 @@ namespace WishListAPI.Seeders
                     harga_barang     NUMBER(15,2),
                     deskripsi_barang VARCHAR2(1000),
                     jumlah_barang    NUMBER(10) DEFAULT 1 NOT NULL,
+                    status           VARCHAR2(20) DEFAULT 'BELUM' NOT NULL,
                     create_at        TIMESTAMP DEFAULT SYSTIMESTAMP NOT NULL,
                     update_at        TIMESTAMP DEFAULT SYSTIMESTAMP NOT NULL,
                     CONSTRAINT fk_catatan_user FOREIGN KEY (user_id)
@@ -29,6 +30,12 @@ namespace WishListAPI.Seeders
                 """;
 
             await DatabaseSeeder.EnsureTableAsync(db, logger, "CATATAN_BARANG", ddl);
+            await DatabaseSeeder.EnsureColumnAsync(
+                db,
+                logger,
+                "CATATAN_BARANG",
+                "STATUS",
+                "ALTER TABLE TEAM_DEV.catatan_barang ADD (status VARCHAR2(20) DEFAULT 'BELUM' NOT NULL)");
 
             var userCount = await db.ExecuteScalarAsync<int>(
                 "SELECT COUNT(1) FROM TEAM_DEV.users WHERE id = :UserId",
@@ -54,6 +61,7 @@ namespace WishListAPI.Seeders
                     HargaBarang = 15000000m,
                     DeskripsiBarang = "Laptop untuk kuliah dan gaming",
                     JumlahBarang = 1,
+                    Status = "BERJALAN",
                     CreateAt = now,
                     UpdateAt = now
                 },
@@ -66,6 +74,7 @@ namespace WishListAPI.Seeders
                     HargaBarang = 1500000m,
                     DeskripsiBarang = "Mouse wireless untuk produktivitas",
                     JumlahBarang = 1,
+                    Status = "BELUM",
                     CreateAt = now,
                     UpdateAt = now
                 }
@@ -74,10 +83,10 @@ namespace WishListAPI.Seeders
             const string sql = """
                 INSERT INTO TEAM_DEV.catatan_barang
                     (id, user_id, nama_barang, link, harga_barang, deskripsi_barang,
-                     jumlah_barang, create_at, update_at)
+                     jumlah_barang, status, create_at, update_at)
                 VALUES
                     (:Id, :UserId, :NamaBarang, :Link, :HargaBarang, :DeskripsiBarang,
-                     :JumlahBarang, :CreateAt, :UpdateAt)
+                     :JumlahBarang, :Status, :CreateAt, :UpdateAt)
                 """;
 
             foreach (var item in items)
