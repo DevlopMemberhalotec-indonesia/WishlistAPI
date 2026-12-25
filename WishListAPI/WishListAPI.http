@@ -1,6 +1,32 @@
 @WishListAPI_HostAddress = http://localhost:5176
 
-GET {{WishListAPI_HostAddress}}/weatherforecast/
-Accept: application/json
+### Register (opsional untuk mencoba user baru)
+POST {{WishListAPI_HostAddress}}/api/auth/register
+Content-Type: application/json
 
-###
+{
+  "firstName": "new",
+  "lastName": "user",
+  "email": "newuser@example.com",
+  "password": "newuser123"
+}
+
+### Login (user seed default)
+# @name login
+POST {{WishListAPI_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "newuser@example.com",
+  "password": "newuser123"
+}
+
+### Get Current User
+GET {{WishListAPI_HostAddress}}/api/me
+Accept: application/json
+Authorization: Bearer {{login.response.body.token}}
+
+### Get Catatan Barang
+GET {{WishListAPI_HostAddress}}/api/catatan-barang
+Accept: application/json
+Authorization: Bearer {{login.response.body.token}}

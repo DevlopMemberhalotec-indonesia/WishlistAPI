@@ -4,32 +4,31 @@ namespace WishListAPI.DTO
 {
     public class RegisterRequest
     {
-        [Required]
+        [Required, MaxLength(100)]
         public string FirstName { get; set; } = string.Empty;
 
-        [Required]
+        [Required, MaxLength(100)]
         public string LastName { get; set; } = string.Empty;
 
-        [Required, EmailAddress]
+        [Required, EmailAddress, MaxLength(255)]
         public string Email { get; set; } = string.Empty;
 
-        [Required, MinLength(8)]
+        [Required, MinLength(8), MaxLength(128)]
         public string Password { get; set; } = string.Empty;
     }
 
     public class LoginRequest
     {
-        [Required, EmailAddress]
+        [Required, EmailAddress, MaxLength(255)]
         public string Email { get; set; } = string.Empty;
 
-        [Required]
+        [Required, MaxLength(128)]
         public string Password { get; set; } = string.Empty;
     }
 
-    public record UserResponse(
-        string Id,
-        string FirstName,
-        string LastName,
-        string Email
+    public record LoginResponse(
+        string Token,
+        DateTime ExpiresAt,
+        UserResponse User
     );
 }

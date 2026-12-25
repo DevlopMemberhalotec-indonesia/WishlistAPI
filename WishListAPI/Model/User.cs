@@ -1,13 +1,12 @@
 ﻿namespace WishListAPI.Model
 {
     public record User(
-        string id,
-        string firstName,
-        string lastName,
+        string Id,
+        string FirstName,
+        string LastName,
         string Email,
-        string password,
-        DateTime createAt,
-        DateTime updateAt
-    
-        );
+        string Password,
+        DateTime CreateAt,
+        DateTime UpdateAt
+    );
 }
